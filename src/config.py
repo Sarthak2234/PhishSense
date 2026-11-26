@@ -2,8 +2,8 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT = RAW  # external Phishing_Email.csv is expected in data/raw/
 RAW = ROOT / "data" / "raw"
+PROJECT = RAW  # external Phishing_Email.csv is expected in data/raw/
 PROCESSED = ROOT / "data" / "processed"
 MODELS = ROOT / "models"
 KB_DIR = ROOT / "kb"
