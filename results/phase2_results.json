@@ -1,0 +1,581 @@
+{
+  "fusion_transformer": {
+    "threshold": 0.16999999999999998,
+    "coef": {
+      "text_logit": 0.647,
+      "header_logit": 0.239,
+      "url_max": 0.064,
+      "has_url": -0.531
+    }
+  },
+  "fusion_ensemble": {
+    "threshold": 0.33999999999999997,
+    "coef": {
+      "tfidf_logit": 1.305,
+      "transformer_logit": 0.34,
+      "header_logit": 0.157,
+      "url_max": -0.344,
+      "has_url": -0.777
+    }
+  },
+  "training_logs": {
+    "A": {
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 0.163711171439616,
+          "val_f1": 0.9857663025488249,
+          "seconds": 36.2
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.03419911481300369,
+          "val_f1": 0.9900793650793651,
+          "seconds": 35.1
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.010221688807709142,
+          "val_f1": 0.9937397034596376,
+          "seconds": 34.9
+        }
+      ],
+      "train_seconds": 107.3,
+      "n_train": 15989,
+      "device": "NVIDIA GeForce RTX 4090"
+    },
+    "B": {
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 0.17046765155933855,
+          "val_f1": 0.9827928524156188,
+          "seconds": 37.9
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.039199680363437704,
+          "val_f1": 0.9887788778877887,
+          "seconds": 37.4
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.015803858820486277,
+          "val_f1": 0.9894109861019192,
+          "seconds": 37.3
+        }
+      ],
+      "train_seconds": 113.7,
+      "n_train": 16749,
+      "device": "NVIDIA GeForce RTX 4090"
+    }
+  },
+  "metrics": [
+    {
+      "set": "In-distribution test",
+      "model": "TF-IDF + LR (base data)",
+      "n": 3427,
+      "accuracy": 0.9866,
+      "precision": 0.9862,
+      "recall": 0.9836,
+      "f1": 0.9849,
+      "fpr": 0.011,
+      "roc_auc": 0.9989,
+      "brier": 0.0135,
+      "threshold": 0.5
+    },
+    {
+      "set": "In-distribution test",
+      "model": "TF-IDF + LR (+ Nazario)",
+      "n": 3427,
+      "accuracy": 0.9848,
+      "precision": 0.9791,
+      "recall": 0.9869,
+      "f1": 0.983,
+      "fpr": 0.0168,
+      "roc_auc": 0.9989,
+      "brier": 0.014,
+      "threshold": 0.5
+    },
+    {
+      "set": "In-distribution test",
+      "model": "DistilRoBERTa Run A (base data)",
+      "n": 3427,
+      "accuracy": 0.9927,
+      "precision": 0.9915,
+      "recall": 0.9921,
+      "f1": 0.9918,
+      "fpr": 0.0068,
+      "roc_auc": 0.9995,
+      "brier": 0.0064,
+      "threshold": 0.5
+    },
+    {
+      "set": "In-distribution test",
+      "model": "DistilRoBERTa Run B (+ Nazario)",
+      "n": 3427,
+      "accuracy": 0.9912,
+      "precision": 0.994,
+      "recall": 0.9862,
+      "f1": 0.9901,
+      "fpr": 0.0047,
+      "roc_auc": 0.9991,
+      "brier": 0.0079,
+      "threshold": 0.5
+    },
+    {
+      "set": "In-distribution test",
+      "model": "Fusion v1 (TF-IDF base + header + URL)",
+      "n": 3427,
+      "accuracy": 0.9869,
+      "precision": 0.9805,
+      "recall": 0.9901,
+      "f1": 0.9853,
+      "fpr": 0.0157,
+      "roc_auc": 0.999,
+      "brier": 0.0096,
+      "threshold": 0.38
+    },
+    {
+      "set": "In-distribution test",
+      "model": "Fusion v2 (DistilRoBERTa B + header + URL)",
+      "n": 3427,
+      "accuracy": 0.9912,
+      "precision": 0.9863,
+      "recall": 0.9941,
+      "f1": 0.9902,
+      "fpr": 0.011,
+      "roc_auc": 0.9982,
+      "brier": 0.007,
+      "threshold": 0.17
+    },
+    {
+      "set": "In-distribution test",
+      "model": "Fusion v3 (TF-IDF B + DistilRoBERTa B + header + URL)",
+      "n": 3427,
+      "accuracy": 0.9918,
+      "precision": 0.9863,
+      "recall": 0.9954,
+      "f1": 0.9908,
+      "fpr": 0.011,
+      "roc_auc": 0.9997,
+      "brier": 0.0056,
+      "threshold": 0.34
+    },
+    {
+      "set": "SpamAssassin + Nigerian (unseen)",
+      "model": "TF-IDF + LR (base data)",
+      "n": 8385,
+      "accuracy": 0.9537,
+      "precision": 0.9473,
+      "recall": 0.964,
+      "f1": 0.9556,
+      "fpr": 0.0572,
+      "roc_auc": 0.9893,
+      "brier": 0.041,
+      "threshold": 0.5
+    },
+    {
+      "set": "SpamAssassin + Nigerian (unseen)",
+      "model": "TF-IDF + LR (+ Nazario)",
+      "n": 8385,
+      "accuracy": 0.9583,
+      "precision": 0.9444,
+      "recall": 0.9767,
+      "f1": 0.9603,
+      "fpr": 0.0614,
+      "roc_auc": 0.992,
+      "brier": 0.0373,
+      "threshold": 0.5
+    },
+    {
+      "set": "SpamAssassin + Nigerian (unseen)",
+      "model": "DistilRoBERTa Run A (base data)",
+      "n": 8385,
+      "accuracy": 0.9106,
+      "precision": 0.9738,
+      "recall": 0.8497,
+      "f1": 0.9075,
+      "fpr": 0.0244,
+      "roc_auc": 0.9801,
+      "brier": 0.0827,
+      "threshold": 0.5
+    },
+    {
+      "set": "SpamAssassin + Nigerian (unseen)",
+      "model": "DistilRoBERTa Run B (+ Nazario)",
+      "n": 8385,
+      "accuracy": 0.9314,
+      "precision": 0.9686,
+      "recall": 0.8963,
+      "f1": 0.931,
+      "fpr": 0.0311,
+      "roc_auc": 0.9846,
+      "brier": 0.0617,
+      "threshold": 0.5
+    },
+    {
+      "set": "SpamAssassin + Nigerian (unseen)",
+      "model": "Fusion v1 (TF-IDF base + header + URL)",
+      "n": 8385,
+      "accuracy": 0.934,
+      "precision": 0.9368,
+      "recall": 0.9353,
+      "f1": 0.9361,
+      "fpr": 0.0673,
+      "roc_auc": 0.982,
+      "brier": 0.0512,
+      "threshold": 0.38
+    },
+    {
+      "set": "SpamAssassin + Nigerian (unseen)",
+      "model": "Fusion v2 (DistilRoBERTa B + header + URL)",
+      "n": 8385,
+      "accuracy": 0.9377,
+      "precision": 0.9518,
+      "recall": 0.9263,
+      "f1": 0.9389,
+      "fpr": 0.0501,
+      "roc_auc": 0.9712,
+      "brier": 0.0594,
+      "threshold": 0.17
+    },
+    {
+      "set": "SpamAssassin + Nigerian (unseen)",
+      "model": "Fusion v3 (TF-IDF B + DistilRoBERTa B + header + URL)",
+      "n": 8385,
+      "accuracy": 0.9604,
+      "precision": 0.9612,
+      "recall": 0.9621,
+      "f1": 0.9617,
+      "fpr": 0.0414,
+      "roc_auc": 0.9915,
+      "brier": 0.0322,
+      "threshold": 0.34
+    },
+    {
+      "set": "Nazario unseen half (phishing only)",
+      "model": "TF-IDF + LR (base data)",
+      "n": 750,
+      "accuracy": 0.576,
+      "precision": 1.0,
+      "recall": 0.576,
+      "f1": 0.731,
+      "fpr": 0.0,
+      "roc_auc": NaN,
+      "brier": 0.2908,
+      "threshold": 0.5
+    },
+    {
+      "set": "Nazario unseen half (phishing only)",
+      "model": "TF-IDF + LR (+ Nazario)",
+      "n": 750,
+      "accuracy": 0.98,
+      "precision": 1.0,
+      "recall": 0.98,
+      "f1": 0.9899,
+      "fpr": 0.0,
+      "roc_auc": NaN,
+      "brier": 0.0195,
+      "threshold": 0.5
+    },
+    {
+      "set": "Nazario unseen half (phishing only)",
+      "model": "DistilRoBERTa Run A (base data)",
+      "n": 750,
+      "accuracy": 0.28,
+      "precision": 1.0,
+      "recall": 0.28,
+      "f1": 0.4375,
+      "fpr": 0.0,
+      "roc_auc": NaN,
+      "brier": 0.6979,
+      "threshold": 0.5
+    },
+    {
+      "set": "Nazario unseen half (phishing only)",
+      "model": "DistilRoBERTa Run B (+ Nazario)",
+      "n": 750,
+      "accuracy": 0.9627,
+      "precision": 1.0,
+      "recall": 0.9627,
+      "f1": 0.981,
+      "fpr": 0.0,
+      "roc_auc": NaN,
+      "brier": 0.0299,
+      "threshold": 0.5
+    },
+    {
+      "set": "Nazario unseen half (phishing only)",
+      "model": "Fusion v1 (TF-IDF base + header + URL)",
+      "n": 750,
+      "accuracy": 0.5867,
+      "precision": 1.0,
+      "recall": 0.5867,
+      "f1": 0.7395,
+      "fpr": 0.0,
+      "roc_auc": NaN,
+      "brier": 0.3834,
+      "threshold": 0.38
+    },
+    {
+      "set": "Nazario unseen half (phishing only)",
+      "model": "Fusion v2 (DistilRoBERTa B + header + URL)",
+      "n": 750,
+      "accuracy": 0.976,
+      "precision": 1.0,
+      "recall": 0.976,
+      "f1": 0.9879,
+      "fpr": 0.0,
+      "roc_auc": NaN,
+      "brier": 0.0267,
+      "threshold": 0.17
+    },
+    {
+      "set": "Nazario unseen half (phishing only)",
+      "model": "Fusion v3 (TF-IDF B + DistilRoBERTa B + header + URL)",
+      "n": 750,
+      "accuracy": 0.9893,
+      "precision": 1.0,
+      "recall": 0.9893,
+      "f1": 0.9946,
+      "fpr": 0.0,
+      "roc_auc": NaN,
+      "brier": 0.0127,
+      "threshold": 0.34
+    },
+    {
+      "set": "External Kaggle corpus",
+      "model": "TF-IDF + LR (base data)",
+      "n": 5117,
+      "accuracy": 0.9386,
+      "precision": 0.8362,
+      "recall": 0.9249,
+      "f1": 0.8783,
+      "fpr": 0.057,
+      "roc_auc": 0.9822,
+      "brier": 0.0496,
+      "threshold": 0.5
+    },
+    {
+      "set": "External Kaggle corpus",
+      "model": "TF-IDF + LR (+ Nazario)",
+      "n": 5117,
+      "accuracy": 0.94,
+      "precision": 0.8297,
+      "recall": 0.9429,
+      "f1": 0.8827,
+      "fpr": 0.0609,
+      "roc_auc": 0.9865,
+      "brier": 0.0491,
+      "threshold": 0.5
+    },
+    {
+      "set": "External Kaggle corpus",
+      "model": "DistilRoBERTa Run A (base data)",
+      "n": 5117,
+      "accuracy": 0.9293,
+      "precision": 0.8948,
+      "recall": 0.7984,
+      "f1": 0.8438,
+      "fpr": 0.0295,
+      "roc_auc": 0.9693,
+      "brier": 0.0657,
+      "threshold": 0.5
+    },
+    {
+      "set": "External Kaggle corpus",
+      "model": "DistilRoBERTa Run B (+ Nazario)",
+      "n": 5117,
+      "accuracy": 0.93,
+      "precision": 0.874,
+      "recall": 0.8269,
+      "f1": 0.8498,
+      "fpr": 0.0375,
+      "roc_auc": 0.9747,
+      "brier": 0.0643,
+      "threshold": 0.5
+    },
+    {
+      "set": "External Kaggle corpus",
+      "model": "Fusion v1 (TF-IDF base + header + URL)",
+      "n": 5117,
+      "accuracy": 0.9416,
+      "precision": 0.8663,
+      "recall": 0.8939,
+      "f1": 0.8799,
+      "fpr": 0.0434,
+      "roc_auc": 0.9763,
+      "brier": 0.0437,
+      "threshold": 0.38
+    },
+    {
+      "set": "External Kaggle corpus",
+      "model": "Fusion v2 (DistilRoBERTa B + header + URL)",
+      "n": 5117,
+      "accuracy": 0.9312,
+      "precision": 0.8445,
+      "recall": 0.8735,
+      "f1": 0.8587,
+      "fpr": 0.0506,
+      "roc_auc": 0.9663,
+      "brier": 0.0617,
+      "threshold": 0.17
+    },
+    {
+      "set": "External Kaggle corpus",
+      "model": "Fusion v3 (TF-IDF B + DistilRoBERTa B + header + URL)",
+      "n": 5117,
+      "accuracy": 0.9465,
+      "precision": 0.8655,
+      "recall": 0.9192,
+      "f1": 0.8915,
+      "fpr": 0.045,
+      "roc_auc": 0.9864,
+      "brier": 0.0405,
+      "threshold": 0.34
+    }
+  ],
+  "int8_agreement": {
+    "n": 1000,
+    "label_agreement_int8_vs_fp32": 0.988,
+    "mean_abs_prob_diff_int8_vs_fp32": 0.01441161334514618,
+    "label_agreement_cpu_fp32_vs_gpu": 1.0
+  },
+  "latency": {
+    "TF-IDF + LR": {
+      "p50_ms": 0.7054579982650466,
+      "p95_ms": 1.2462205479096151
+    },
+    "DistilRoBERTa fp32": {
+      "p50_ms": 168.07308300485602,
+      "p95_ms": 225.74763810698641
+    },
+    "DistilRoBERTa int8": {
+      "p50_ms": 107.79401249601506,
+      "p95_ms": 141.3044455599447
+    },
+    "Attribution: integrated_gradients": {
+      "p50_ms": 3522.3980950031546,
+      "p95_ms": 4216.177519999474
+    },
+    "Attribution: grad_x_input": {
+      "p50_ms": 576.607609000348,
+      "p95_ms": 669.9478376111075
+    }
+  },
+  "transformer_faithfulness": {
+    "n_emails": 100,
+    "k": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "mean_prob_drop_integrated_gradients": [
+      0.0011,
+      0.0067,
+      0.0093,
+      0.0283,
+      0.0267,
+      0.0217,
+      0.0446,
+      0.0573,
+      0.0642,
+      0.0712,
+      0.083
+    ],
+    "mean_prob_drop_grad_x_input": [
+      0.0011,
+      -0.0003,
+      -0.0003,
+      0.0001,
+      -0.0005,
+      -0.0005,
+      -0.0005,
+      -0.0005,
+      -0.0005,
+      -0.0005,
+      -0.0005
+    ],
+    "mean_prob_drop_random": [
+      0.0011,
+      0.0011,
+      0.0051,
+      0.0168,
+      0.0149,
+      0.0107,
+      0.0126,
+      0.0171,
+      0.0193,
+      0.0218,
+      0.0461
+    ]
+  },
+  "transformer_lime_agreement": {
+    "n_emails": 15,
+    "mean_share_of_lime_top5_in_ig_top10": 0.5955555555555555
+  },
+  "transformer_faithfulness_logit": {
+    "n_emails": 60,
+    "k": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "mean_logit_drop_integrated_gradients": [
+      0.0,
+      0.1507,
+      0.3154,
+      0.7435,
+      0.8628,
+      0.9858,
+      1.1464,
+      1.4395,
+      1.555,
+      1.8452,
+      1.9603
+    ],
+    "mean_logit_drop_grad_x_input": [
+      0.0,
+      -0.1285,
+      -0.1262,
+      -0.1444,
+      -0.1745,
+      -0.1901,
+      -0.1578,
+      -0.1719,
+      -0.1847,
+      -0.1887,
+      -0.1985
+    ],
+    "mean_logit_drop_random": [
+      0.0,
+      -0.0307,
+      -0.008,
+      0.2807,
+      0.2857,
+      0.3006,
+      0.2933,
+      0.3047,
+      0.3725,
+      0.5663,
+      0.5971
+    ]
+  }
+}

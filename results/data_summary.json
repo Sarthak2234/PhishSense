@@ -1,0 +1,59 @@
+{
+  "email_raw_rows": {
+    "CEAS_08": 39153,
+    "Enron": 29763,
+    "SpamAssasin": 5804,
+    "Nigerian_Fraud": 3332,
+    "Ling": 2859,
+    "Nazario": 1563,
+    "Phishing_Email(Kaggle)": 18634
+  },
+  "email_duplicates_removed": 22691,
+  "url_rows": {
+    "PhiUSIIL_sampled": 60000,
+    "Hannousse2021": 11416
+  },
+  "url_share_with_path": {
+    "PhiUSIIL_legit": 0.0,
+    "PhiUSIIL_phish": 0.2830069985059369,
+    "Hannousse2021_legit": 0.6194225721784777,
+    "Hannousse2021_phish": 0.8166988247675846
+  },
+  "email_text_overlap_train_vs_eval": 0,
+  "url_overlap_train_vs_eval": 0,
+  "email_split_counts": {
+    "external|0": 3892,
+    "external|1": 1225,
+    "heldout|0": 4055,
+    "heldout|1": 5840,
+    "test|0": 1906,
+    "test|1": 1521,
+    "train|0": 8890,
+    "train|1": 7099,
+    "val|0": 1905,
+    "val|1": 1521
+  },
+  "email_source_split": {
+    "CEAS_08|test": 1468,
+    "CEAS_08|train": 7056,
+    "CEAS_08|val": 1476,
+    "Enron|test": 1516,
+    "Enron|train": 6978,
+    "Enron|val": 1506,
+    "Ling|test": 443,
+    "Ling|train": 1955,
+    "Ling|val": 444,
+    "Nazario|heldout": 1510,
+    "Nigerian_Fraud|heldout": 3081,
+    "Phishing_Email(Kaggle)|external": 5117,
+    "SpamAssasin|heldout": 5304
+  },
+  "url_split_counts": {
+    "test|0": 7071,
+    "test|1": 5698,
+    "train|0": 27450,
+    "train|1": 21049,
+    "val|0": 5760,
+    "val|1": 4388
+  }
+}

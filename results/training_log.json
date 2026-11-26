@@ -1,0 +1,13 @@
+{
+  "url_train_sec": 1.4,
+  "text_train_sec": 5.2,
+  "header_train_sec": 2.0,
+  "fusion_threshold": 0.37999999999999995,
+  "fusion_coefficients": {
+    "text_logit": 2.12,
+    "header_logit": 0.424,
+    "url_max": -0.611,
+    "has_url": -1.026
+  },
+  "minilm_train_sec_incl_encoding": 0.3
+}

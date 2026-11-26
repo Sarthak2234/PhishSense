@@ -1,0 +1,489 @@
+{
+  "fusion_threshold": 0.37999999999999995,
+  "per_source_fusion": {
+    "Nazario": {
+      "n": 1510,
+      "phishing_share": 1.0,
+      "recall": 0.5768211920529801,
+      "fpr": null
+    },
+    "Nigerian_Fraud": {
+      "n": 3081,
+      "phishing_share": 1.0,
+      "recall": 0.9698149951314509,
+      "fpr": null
+    },
+    "SpamAssasin": {
+      "n": 5304,
+      "phishing_share": 0.23548265460030166,
+      "recall": 0.8502802241793435,
+      "fpr": 0.06732429099876695
+    },
+    "Phishing_Email(Kaggle)": {
+      "n": 5117,
+      "phishing_share": 0.2393980848153215,
+      "recall": 0.8938775510204081,
+      "fpr": 0.0434224049331963
+    }
+  },
+  "email": [
+    {
+      "set": "In-distribution test",
+      "model": "TF-IDF + NaiveBayes (baseline)",
+      "n": 3427,
+      "accuracy": 0.9662,
+      "precision": 0.9822,
+      "recall": 0.9408,
+      "f1": 0.961,
+      "fpr": 0.0136,
+      "roc_auc": 0.9958,
+      "brier": 0.0287,
+      "threshold": 0.5
+    },
+    {
+      "set": "In-distribution test",
+      "model": "TF-IDF + LogReg (text branch)",
+      "n": 3427,
+      "accuracy": 0.9866,
+      "precision": 0.9862,
+      "recall": 0.9836,
+      "f1": 0.9849,
+      "fpr": 0.011,
+      "roc_auc": 0.9989,
+      "brier": 0.0135,
+      "threshold": 0.5
+    },
+    {
+      "set": "In-distribution test",
+      "model": "Header XGBoost (header branch)",
+      "n": 3427,
+      "accuracy": 0.8089,
+      "precision": 0.8657,
+      "recall": 0.6739,
+      "f1": 0.7579,
+      "fpr": 0.0834,
+      "roc_auc": 0.9012,
+      "brier": 0.1253,
+      "threshold": 0.5
+    },
+    {
+      "set": "In-distribution test",
+      "model": "URL XGBoost max-score (URL branch)",
+      "n": 3427,
+      "accuracy": 0.5016,
+      "precision": 0.2596,
+      "recall": 0.0664,
+      "f1": 0.1058,
+      "fpr": 0.1511,
+      "roc_auc": 0.5183,
+      "brier": 0.4205,
+      "threshold": 0.5
+    },
+    {
+      "set": "In-distribution test",
+      "model": "PhishSense fusion",
+      "n": 3427,
+      "accuracy": 0.9869,
+      "precision": 0.9805,
+      "recall": 0.9901,
+      "f1": 0.9853,
+      "fpr": 0.0157,
+      "roc_auc": 0.999,
+      "brier": 0.0096,
+      "threshold": 0.38
+    },
+    {
+      "set": "In-distribution test",
+      "model": "MiniLM embeddings + LogReg",
+      "n": 3427,
+      "accuracy": 0.953,
+      "precision": 0.9491,
+      "recall": 0.9448,
+      "f1": 0.947,
+      "fpr": 0.0404,
+      "roc_auc": 0.9912,
+      "brier": 0.0354,
+      "threshold": 0.5
+    },
+    {
+      "set": "Held-out sources",
+      "model": "TF-IDF + NaiveBayes (baseline)",
+      "n": 9895,
+      "accuracy": 0.7991,
+      "precision": 0.9365,
+      "recall": 0.7075,
+      "f1": 0.8061,
+      "fpr": 0.0691,
+      "roc_auc": 0.9224,
+      "brier": 0.1437,
+      "threshold": 0.5
+    },
+    {
+      "set": "Held-out sources",
+      "model": "TF-IDF + LogReg (text branch)",
+      "n": 9895,
+      "accuracy": 0.8941,
+      "precision": 0.9559,
+      "recall": 0.8603,
+      "f1": 0.9056,
+      "fpr": 0.0572,
+      "roc_auc": 0.9622,
+      "brier": 0.0808,
+      "threshold": 0.5
+    },
+    {
+      "set": "Held-out sources",
+      "model": "Header XGBoost (header branch)",
+      "n": 9895,
+      "accuracy": 0.4614,
+      "precision": 0.633,
+      "recall": 0.2082,
+      "f1": 0.3134,
+      "fpr": 0.1739,
+      "roc_auc": 0.6688,
+      "brier": 0.4254,
+      "threshold": 0.5
+    },
+    {
+      "set": "Held-out sources",
+      "model": "URL XGBoost max-score (URL branch)",
+      "n": 9895,
+      "accuracy": 0.3426,
+      "precision": 0.4063,
+      "recall": 0.2467,
+      "f1": 0.307,
+      "fpr": 0.5194,
+      "roc_auc": 0.2679,
+      "brier": 0.5679,
+      "threshold": 0.5
+    },
+    {
+      "set": "Held-out sources",
+      "model": "PhishSense fusion",
+      "n": 9895,
+      "accuracy": 0.8795,
+      "precision": 0.9474,
+      "recall": 0.8426,
+      "f1": 0.892,
+      "fpr": 0.0673,
+      "roc_auc": 0.9606,
+      "brier": 0.1032,
+      "threshold": 0.38
+    },
+    {
+      "set": "Held-out sources",
+      "model": "MiniLM embeddings + LogReg",
+      "n": 9895,
+      "accuracy": 0.8523,
+      "precision": 0.885,
+      "recall": 0.8618,
+      "f1": 0.8733,
+      "fpr": 0.1613,
+      "roc_auc": 0.9303,
+      "brier": 0.105,
+      "threshold": 0.5
+    },
+    {
+      "set": "External corpus",
+      "model": "TF-IDF + NaiveBayes (baseline)",
+      "n": 5117,
+      "accuracy": 0.9119,
+      "precision": 0.8209,
+      "recall": 0.8082,
+      "f1": 0.8145,
+      "fpr": 0.0555,
+      "roc_auc": 0.9606,
+      "brier": 0.0691,
+      "threshold": 0.5
+    },
+    {
+      "set": "External corpus",
+      "model": "TF-IDF + LogReg (text branch)",
+      "n": 5117,
+      "accuracy": 0.9386,
+      "precision": 0.8362,
+      "recall": 0.9249,
+      "f1": 0.8783,
+      "fpr": 0.057,
+      "roc_auc": 0.9822,
+      "brier": 0.0496,
+      "threshold": 0.5
+    },
+    {
+      "set": "External corpus",
+      "model": "Header XGBoost (header branch)",
+      "n": 5117,
+      "accuracy": 0.7672,
+      "precision": 0.5323,
+      "recall": 0.2286,
+      "f1": 0.3198,
+      "fpr": 0.0632,
+      "roc_auc": 0.7326,
+      "brier": 0.1713,
+      "threshold": 0.5
+    },
+    {
+      "set": "External corpus",
+      "model": "URL XGBoost max-score (URL branch)",
+      "n": 5117,
+      "accuracy": 0.4788,
+      "precision": 0.1914,
+      "recall": 0.3649,
+      "f1": 0.2511,
+      "fpr": 0.4854,
+      "roc_auc": 0.3711,
+      "brier": 0.4055,
+      "threshold": 0.5
+    },
+    {
+      "set": "External corpus",
+      "model": "PhishSense fusion",
+      "n": 5117,
+      "accuracy": 0.9416,
+      "precision": 0.8663,
+      "recall": 0.8939,
+      "f1": 0.8799,
+      "fpr": 0.0434,
+      "roc_auc": 0.9763,
+      "brier": 0.0437,
+      "threshold": 0.38
+    },
+    {
+      "set": "External corpus",
+      "model": "MiniLM embeddings + LogReg",
+      "n": 5117,
+      "accuracy": 0.8695,
+      "precision": 0.6729,
+      "recall": 0.8849,
+      "f1": 0.7645,
+      "fpr": 0.1354,
+      "roc_auc": 0.9526,
+      "brier": 0.0916,
+      "threshold": 0.5
+    }
+  ],
+  "url": [
+    {
+      "set": "PhiUSIIL test",
+      "model": "URL XGBoost trained on Combined (deployed)",
+      "n": 9000,
+      "accuracy": 0.876,
+      "precision": 0.9435,
+      "recall": 0.7526,
+      "f1": 0.8373,
+      "fpr": 0.0332,
+      "roc_auc": 0.9035,
+      "brier": 0.0981,
+      "threshold": 0.5
+    },
+    {
+      "set": "PhiUSIIL test",
+      "model": "URL XGBoost trained on PhiUSIIL only",
+      "n": 9000,
+      "accuracy": 0.8843,
+      "precision": 0.9443,
+      "recall": 0.7727,
+      "f1": 0.8499,
+      "fpr": 0.0336,
+      "roc_auc": 0.905,
+      "brier": 0.0919,
+      "threshold": 0.5
+    },
+    {
+      "set": "PhiUSIIL test",
+      "model": "URL XGBoost trained on Hannousse2021 only",
+      "n": 9000,
+      "accuracy": 0.8148,
+      "precision": 0.9509,
+      "recall": 0.5937,
+      "f1": 0.731,
+      "fpr": 0.0226,
+      "roc_auc": 0.8415,
+      "brier": 0.1451,
+      "threshold": 0.5
+    },
+    {
+      "set": "PhiUSIIL test",
+      "model": "URL LogReg trained on Combined (baseline)",
+      "n": 9000,
+      "accuracy": 0.8593,
+      "precision": 0.9492,
+      "recall": 0.7059,
+      "f1": 0.8097,
+      "fpr": 0.0278,
+      "roc_auc": 0.8803,
+      "brier": 0.1111,
+      "threshold": 0.5
+    },
+    {
+      "set": "Hannousse2021 test",
+      "model": "URL XGBoost trained on Combined (deployed)",
+      "n": 3769,
+      "accuracy": 0.8432,
+      "precision": 0.7811,
+      "recall": 0.9533,
+      "f1": 0.8586,
+      "fpr": 0.2667,
+      "roc_auc": 0.9451,
+      "brier": 0.1167,
+      "threshold": 0.5
+    },
+    {
+      "set": "Hannousse2021 test",
+      "model": "URL XGBoost trained on PhiUSIIL only",
+      "n": 3769,
+      "accuracy": 0.5158,
+      "precision": 0.5079,
+      "recall": 0.9936,
+      "f1": 0.6722,
+      "fpr": 0.9613,
+      "roc_auc": 0.6666,
+      "brier": 0.4815,
+      "threshold": 0.5
+    },
+    {
+      "set": "Hannousse2021 test",
+      "model": "URL XGBoost trained on Hannousse2021 only",
+      "n": 3769,
+      "accuracy": 0.8748,
+      "precision": 0.8723,
+      "recall": 0.8779,
+      "f1": 0.8751,
+      "fpr": 0.1283,
+      "roc_auc": 0.9491,
+      "brier": 0.0877,
+      "threshold": 0.5
+    },
+    {
+      "set": "Hannousse2021 test",
+      "model": "URL LogReg trained on Combined (baseline)",
+      "n": 3769,
+      "accuracy": 0.7586,
+      "precision": 0.6967,
+      "recall": 0.915,
+      "f1": 0.7911,
+      "fpr": 0.3977,
+      "roc_auc": 0.8747,
+      "brier": 0.1784,
+      "threshold": 0.5
+    }
+  ],
+  "data_experiment_text_branch": {
+    "train sources only": {
+      "nazario_holdout_recall": 0.56158940397351,
+      "spamassassin_f1": 0.8733358691517688,
+      "in_distribution_f1": 0.9848584595128373
+    },
+    "+ 50% Nazario phishing": {
+      "nazario_holdout_recall": 0.9854304635761589,
+      "spamassassin_f1": 0.8739746457867263,
+      "in_distribution_f1": 0.9826513911620295
+    }
+  },
+  "xai_faithfulness": {
+    "n_emails": 300,
+    "k": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "mean_prob_drop_top_k": [
+      0.0,
+      0.0307,
+      0.0573,
+      0.0874,
+      0.1144,
+      0.1386,
+      0.1641,
+      0.1879,
+      0.2089,
+      0.2281,
+      0.2466
+    ],
+    "mean_prob_drop_random_k": [
+      0.0,
+      0.0009,
+      0.0046,
+      0.0034,
+      0.0068,
+      0.0085,
+      0.0118,
+      0.0128,
+      0.013,
+      0.0229,
+      0.0224
+    ]
+  },
+  "lime_agreement": {
+    "n_emails": 30,
+    "mean_share_of_lime_top5_in_our_top10": 0.9472222222222223
+  },
+  "rag": {
+    "n_phishing_emails": 300,
+    "RAG (semantic + category)": {
+      "claims": 767,
+      "category_precision@1": 1.0,
+      "claim_support_rate": 0.954367666232073
+    },
+    "RAG (semantic only)": {
+      "claims": 767,
+      "category_precision@1": 0.8370273794002607,
+      "claim_support_rate": 0.7913950456323338
+    },
+    "Random passage": {
+      "claims": 767,
+      "category_precision@1": 0.07040417209908735,
+      "claim_support_rate": 0.06779661016949153
+    },
+    "RAG + evidence check (final)": {
+      "claims": 767,
+      "claim_support_rate": 0.954367666232073,
+      "unsupported_claims_flagged": 35,
+      "claims_needing_refinement": 35,
+      "reports_with_>=1_citation": 0.97,
+      "avg_claims_per_report": 2.5566666666666666
+    }
+  },
+  "latency": {
+    "classify": {
+      "p50_ms": 11.45,
+      "p95_ms": 20.9,
+      "mean_ms": 12.03
+    },
+    "explain": {
+      "p50_ms": 18.25,
+      "p95_ms": 39.04499999999999,
+      "mean_ms": 18.739
+    },
+    "rag": {
+      "p50_ms": 0.0,
+      "p95_ms": 65.19999999999996,
+      "mean_ms": 16.8815
+    },
+    "total": {
+      "p50_ms": 37.75,
+      "p95_ms": 111.94,
+      "mean_ms": 47.6535
+    },
+    "batch_classification_emails_per_sec": 2688.368998563937
+  },
+  "eval_step_seconds": {
+    "email eval": 10.7,
+    "url eval": 6.0,
+    "data experiment": 9.1,
+    "faithfulness": 1.4,
+    "lime agreement": 16.9,
+    "rag eval": 68.3,
+    "latency": 10.4,
+    "figures": 2.7,
+    "example reports": 0.6
+  }
+}

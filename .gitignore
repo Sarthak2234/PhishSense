@@ -1,0 +1,37 @@
+# environments / caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+.DS_Store
+
+# datasets and processed data (too large; see data/README.md)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.csv.zip
+*.parquet
+
+# trained models, embeddings, pretrained weights (regenerate with run_all.sh)
+models/*
+!models/.gitkeep
+*.joblib
+*.npy
+!kb/*.npy
+*.safetensors
+*.pt
+*.bin
+
+# archives, logs, reports, slides
+*.zip
+*.tar.gz
+*.log
+*.docx
+*.pptx
+*.pdf
+docs/*
+!docs/.gitkeep

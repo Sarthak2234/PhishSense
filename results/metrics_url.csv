@@ -1,0 +1,9 @@
+set,model,n,accuracy,precision,recall,f1,fpr,roc_auc,brier,threshold
+PhiUSIIL test,URL XGBoost trained on Combined (deployed),9000,0.876,0.9435,0.7526,0.8373,0.0332,0.9035,0.0981,0.5
+PhiUSIIL test,URL XGBoost trained on PhiUSIIL only,9000,0.8843,0.9443,0.7727,0.8499,0.0336,0.905,0.0919,0.5
+PhiUSIIL test,URL XGBoost trained on Hannousse2021 only,9000,0.8148,0.9509,0.5937,0.731,0.0226,0.8415,0.1451,0.5
+PhiUSIIL test,URL LogReg trained on Combined (baseline),9000,0.8593,0.9492,0.7059,0.8097,0.0278,0.8803,0.1111,0.5
+Hannousse2021 test,URL XGBoost trained on Combined (deployed),3769,0.8432,0.7811,0.9533,0.8586,0.2667,0.9451,0.1167,0.5
+Hannousse2021 test,URL XGBoost trained on PhiUSIIL only,3769,0.5158,0.5079,0.9936,0.6722,0.9613,0.6666,0.4815,0.5
+Hannousse2021 test,URL XGBoost trained on Hannousse2021 only,3769,0.8748,0.8723,0.8779,0.8751,0.1283,0.9491,0.0877,0.5
+Hannousse2021 test,URL LogReg trained on Combined (baseline),3769,0.7586,0.6967,0.915,0.7911,0.3977,0.8747,0.1784,0.5

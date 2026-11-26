@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /home/sarthak/Downloads/major/phishsense/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sarthak/Downloads/major/phishsense
+plugins: anyio-4.16.0
+collecting ... collected 22 items
+
+tests/test_phishsense.py::test_url_features_detect_ip_at_and_port PASSED [  4%]
+tests/test_phishsense.py::test_url_features_ignore_scheme_and_www PASSED [  9%]
+tests/test_phishsense.py::test_url_features_flags PASSED                 [ 13%]
+tests/test_phishsense.py::test_clean_text_masks_urls_emails_numbers_and_html PASSED [ 18%]
+tests/test_phishsense.py::test_extract_urls PASSED                       [ 22%]
+tests/test_phishsense.py::test_header_features_detect_mismatch_and_brand_spoof PASSED [ 27%]
+tests/test_phishsense.py::test_knowledge_base_integrity PASSED           [ 31%]
+tests/test_phishsense.py::test_splits_and_no_leakage PASSED              [ 36%]
+tests/test_phishsense.py::test_url_labels_flipped_to_one_is_phishing PASSED [ 40%]
+tests/test_phishsense.py::test_classifier_outputs_valid_probabilities PASSED [ 45%]
+tests/test_phishsense.py::test_obvious_phishing_scores_higher_than_legitimate PASSED [ 50%]
+tests/test_phishsense.py::test_report_cites_only_existing_and_supported_sources PASSED [ 54%]
+tests/test_phishsense.py::test_attributions_point_to_real_input_tokens PASSED [ 59%]
+tests/test_phishsense.py::test_latency_is_low PASSED                     [ 63%]
+tests/test_phishsense.py::test_results_files_and_figures_exist PASSED    [ 68%]
+tests/test_phishsense.py::test_reported_metrics_meet_minimums PASSED     [ 72%]
+tests/test_phishsense.py::test_transformer_pipeline_separates_phishing_and_legitimate PASSED [ 77%]
+tests/test_phishsense.py::test_transformer_report_has_supported_citations PASSED [ 81%]
+tests/test_phishsense.py::test_transformer_attribution_refers_to_input_words PASSED [ 86%]
+tests/test_phishsense.py::test_int8_model_agrees_with_full_precision PASSED [ 90%]
+tests/test_phishsense.py::test_transformer_latency_is_acceptable PASSED  [ 95%]
+tests/test_phishsense.py::test_phase2_results_are_backed_by_outputs PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_phishsense.py::test_transformer_pipeline_separates_phishing_and_legitimate
+  /home/sarthak/Downloads/major/phishsense/src/transformer.py:29: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+  For migrations of users: 
+  1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+  2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+  3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+  see https://github.com/pytorch/ao/issues/2259 for more details
+    self.scorer = torch.ao.quantization.quantize_dynamic(self.model, {torch.nn.Linear}, dtype=torch.qint8)
+
+tests/test_phishsense.py::test_transformer_pipeline_separates_phishing_and_legitimate
+  /home/sarthak/Downloads/major/phishsense/.venv/lib/python3.12/site-packages/torch/ao/quantization/quantize.py:570: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+  For migrations of users: 
+  1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+  2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+  3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+  see https://github.com/pytorch/ao/issues/2259 for more details
+    convert(model, mapping, inplace=True)
+
+tests/test_phishsense.py::test_transformer_pipeline_separates_phishing_and_legitimate
+  /home/sarthak/Downloads/major/phishsense/.venv/lib/python3.12/site-packages/torch/ao/nn/quantized/modules/utils.py:72: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
+    qweight = torch.quantize_per_tensor(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 22 passed, 3 warnings in 12.44s ========================
